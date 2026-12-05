@@ -12,10 +12,13 @@ import Footer from "./components/Footer";
 function App() {
   return (
     <div className="app-root">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <AmbientBackground />
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Skills />

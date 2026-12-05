@@ -68,6 +68,28 @@ body {
   position: relative;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  background: var(--acc1);
+  color: #05070f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top var(--transition);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 1rem;
+  color: #05070f;
+  box-shadow: var(--focus);
+}
+
 a {
   color: var(--acc1);
 }
