@@ -1,10 +1,12 @@
+import { profile } from "../data/profile";
+
 function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
       <div className="container">
         <a className="navbar-brand fw-bold" href="#hero">
           {"<VK />"}{" "}
-          <span className="brand-subtitle">MERN Stack Web Developer</span>
+          <span className="brand-subtitle">{profile.navbarTagline}</span>
         </a>
 
         <button

@@ -1,5 +1,6 @@
-import { projects } from "../data/projects";
+import { sortedProjects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
+import { profile } from "../data/profile";
 
 function Projects() {
   return (
@@ -8,12 +9,12 @@ function Projects() {
         <h2 className="section-title mb-3">Projects</h2>
 
         <p className="section-subtitle mb-4">
-          Real-world projects demonstrating my ability to design, build, and
-          deploy modern web applications using the MERN stack.
+          Featured Applied AI and SaaS work, plus earlier full-stack and frontend
+          projects. All previous projects are kept here.
         </p>
 
         <div className="row">
-          {projects.map((project) => (
+          {sortedProjects.map((project) => (
             <ProjectCard
               key={`${project.id}-${project.name}`}
               project={project}
@@ -21,10 +22,9 @@ function Projects() {
           ))}
         </div>
 
-        {/* GitHub CTA */}
         <div className="d-flex justify-content-center mt-5">
           <a
-            href="https://github.com/venkatesh5650"
+            href={profile.github}
             target="_blank"
             rel="noreferrer"
             className="btn btn-primary btn-lg px-5"
