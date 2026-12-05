@@ -21,7 +21,7 @@ function Contact() {
   return (
     <section className="section" id="contact">
       <div className="container">
-        <h2 className="section-title mb-3">Contact</h2>
+        <h2 className="section-title">Contact</h2>
         <p className="section-subtitle mb-4">
           Let’s discuss Applied AI, backend engineering, or collaboration
           opportunities.
@@ -29,23 +29,23 @@ function Contact() {
 
         <div className="row">
           <div className="col-md-6 mb-4">
-            <h5 className="mb-3">Get in Touch</h5>
+            <h3 className="h5 contact-heading mb-3">Get in Touch</h3>
 
-            <p className="mb-1">
+            <p className="body-soft mb-2">
               <strong>Email:</strong>{" "}
               <a href={`mailto:${profile.email}`} className="contact-link">
                 {profile.email}
               </a>
             </p>
 
-            <p className="mb-1">
+            <p className="body-soft mb-2">
               <strong>Phone:</strong>{" "}
               <a href={`tel:${profile.phoneTel}`} className="contact-link">
                 {profile.phone}
               </a>
             </p>
 
-            <p className="mb-1">
+            <p className="body-soft mb-2">
               <strong>GitHub:</strong>{" "}
               <a
                 href={profile.github}
@@ -57,7 +57,7 @@ function Contact() {
               </a>
             </p>
 
-            <p className="mb-1">
+            <p className="body-soft mb-2">
               <strong>LinkedIn:</strong>{" "}
               <a
                 href={profile.linkedin}
@@ -69,13 +69,13 @@ function Contact() {
               </a>
             </p>
 
-            <p className="mb-0">
+            <p className="body-soft mb-0">
               <strong>Location:</strong> {profile.locationRemote}
             </p>
           </div>
 
           <div className="col-md-6">
-            <h5 className="mb-3">Quick Contact</h5>
+            <h3 className="h5 contact-heading mb-3">Quick Contact</h3>
 
             <p className="text-muted">
               Prefer a quick connection? Use the options below to reach me
@@ -83,8 +83,9 @@ function Contact() {
             </p>
 
             <button
+              type="button"
               onClick={handleEmailClick}
-              className="btn btn-primary me-2 mb-2"
+              className="btn btn-accent me-2 mb-2"
             >
               Send Email
             </button>
@@ -99,7 +100,7 @@ function Contact() {
             </a>
 
             {showMessage && (
-              <div className="email-toast mt-3">
+              <div className="email-toast mt-3" role="status">
                 Email copied to clipboard. You can paste it into Gmail or any
                 email client if needed.
               </div>

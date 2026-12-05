@@ -2,44 +2,41 @@ import { profile } from "../data/profile";
 
 function Hero() {
   return (
-    <section className="hero-section" id="hero">
+    <section className="hero-section" id="hero" aria-labelledby="hero-heading">
       <div className="container py-5">
-        <div className="row align-items-center">
+        <div className="row align-items-center gy-4">
           <div className="col-lg-7">
             <p className="hero-intro mb-2">Hi, I&apos;m</p>
 
-            <h1 className="hero-title mb-2">
+            <h1 id="hero-heading" className="hero-title mb-3">
               {profile.firstName}{" "}
               <span className="hero-highlight">{profile.lastName}</span>
             </h1>
 
-            <h2 className="hero-subtitle mb-3">{profile.title}</h2>
+            <p className="hero-subtitle mb-3">{profile.title}</p>
 
             <p className="hero-text mb-4">{profile.heroIntro}</p>
 
             <div className="d-flex gap-3 flex-wrap">
-              <a href="#projects" className="btn btn-light btn-lg hero-btn">
+              <a href="#projects" className="btn btn-lg hero-btn">
                 View Projects
               </a>
 
               <a
                 href={profile.resumeFile}
-                className="btn btn-outline-light btn-lg hero-btn-outline"
+                className="btn btn-lg hero-btn-outline"
                 download
               >
                 Download Resume
               </a>
 
-              <a
-                href="#contact"
-                className="btn btn-outline-light btn-lg hero-btn-outline"
-              >
+              <a href="#contact" className="btn btn-lg hero-btn-outline">
                 Contact Me
               </a>
             </div>
           </div>
 
-          <div className="col-lg-5 mt-4 mt-lg-0">
+          <div className="col-lg-5">
             <div className="hero-card">
               <p className="label mb-1">Location</p>
               <h5 className="mb-3">{profile.location}</h5>
