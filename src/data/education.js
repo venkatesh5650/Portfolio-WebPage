@@ -6,7 +6,7 @@ export const education = [
     location: "Remote",
     period: "Dec 2024 – 2025",
     details: [
-      "Industry-focused intensive program covering full-stack web development with hands-on projects.",
+      "Industry-focused intensive program covering full-stack web development with hands-on projects. Also supported learners as a Teaching Assistant—resolving doubts, reviewing code, and mentoring through project work.",
     ],
   },
   {

@@ -2,15 +2,13 @@ import { profile } from "../data/profile";
 
 function Footer() {
   return (
-    <footer className="footer py-4 mt-0">
-      <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-        <span className="text-muted">
-          © {new Date().getFullYear()} {profile.name}. All rights reserved.
+    <footer className="footer">
+      <div className="container footer-inner">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
         </span>
-
-        <span className="text-muted small">
-          Built with React · Focused on Applied AI and backend product
-          engineering.
+        <span className="footer-note">
+          Applied AI · Python backend · product engineering
         </span>
       </div>
     </footer>
