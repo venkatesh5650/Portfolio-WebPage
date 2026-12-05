@@ -2,7 +2,7 @@ import { profile } from "../data/profile";
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <nav className="navbar navbar-expand-lg site-navbar sticky-top">
       <div className="container">
         <a className="navbar-brand fw-bold" href="#hero">
           {"<VK />"}{" "}
@@ -22,9 +22,9 @@ function Navbar() {
         </button>
 
         <div className="collapse navbar-collapse" id="portfolioNavbar">
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
             <li className="nav-item">
-              <a className="nav-link" href="#about-inner">
+              <a className="nav-link" href="#about">
                 About
               </a>
             </li>

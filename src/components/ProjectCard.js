@@ -4,16 +4,16 @@ function ProjectCard({ project }) {
   const highlights = project.highlights?.length ? project.highlights : null;
 
   return (
-    <div className="col-md-6 col-lg-6 mb-4">
-      <div className="card h-100 shadow-sm project-card">
+    <div className="col-md-6">
+      <article className="card h-100 project-card">
         <div className="card-body d-flex flex-column">
           <div className="d-flex justify-content-between align-items-start mb-2 gap-2">
-            <h5 className="card-title mb-0">{project.name}</h5>
+            <h3 className="card-title h5 mb-0">{project.name}</h3>
             <div className="d-flex flex-column align-items-end gap-1">
               {project.featured && (
-                <span className="badge bg-success">Featured</span>
+                <span className="badge project-badge-featured">Featured</span>
               )}
-              <span className="badge bg-primary">{project.type}</span>
+              <span className="badge project-badge-type">{project.type}</span>
             </div>
           </div>
 
@@ -39,7 +39,7 @@ function ProjectCard({ project }) {
                 href={project.liveLink}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-sm btn-primary"
+                className="btn btn-sm btn-accent"
               >
                 Live Demo
               </a>
@@ -50,7 +50,7 @@ function ProjectCard({ project }) {
                 href={project.githubLink}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-sm btn-outline-secondary"
+                className="btn btn-sm btn-ghost"
               >
                 GitHub
               </a>
@@ -63,7 +63,7 @@ function ProjectCard({ project }) {
             )}
           </div>
         </div>
-      </div>
+      </article>
     </div>
   );
 }
