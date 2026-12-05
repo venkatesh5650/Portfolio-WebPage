@@ -42,7 +42,7 @@ function Hero() {
           <div className="col-lg-5 mt-4 mt-lg-0">
             <div className="hero-card">
               <p className="label mb-1">Location</p>
-              <h5 className="mb-3">{profile.location} (Remote)</h5>
+              <h5 className="mb-3">{profile.location}</h5>
 
               <p className="label mb-1">Current Focus</p>
               <p className="mb-3">

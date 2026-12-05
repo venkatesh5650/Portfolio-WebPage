@@ -6,7 +6,7 @@ export const profile = {
   shortTitle: "Applied AI Engineer",
   navbarTagline: "Applied AI Engineer",
   location: "Hyderabad, India",
-  locationRemote: "Hyderabad, India (Open to Remote)",
+  locationRemote: "Hyderabad, India",
   phone: "+91 93923 72089",
   phoneTel: "+919392372089",
   email: "karthanvenkateshvenkatesh@gmail.com",
@@ -21,7 +21,7 @@ export const profile = {
     "Software Engineer focused on Applied AI and backend engineering. I build reliable AI-powered products and backend systems—from LangGraph research workflows and hybrid RAG to production SaaS with auth, analytics, and payments.",
   currentFocus:
     "Building Applied AI products and Python backends with FastAPI, LangGraph, hybrid RAG, and production reliability patterns.",
-  availability: "Open to Applied AI / Backend Engineering roles (Remote & Hybrid)",
+  availability: "Open to Applied AI / Backend Engineering roles",
   aboutBullets: [
     "Hands-on with FastAPI, LangGraph, Redis Streams, PostgreSQL, and hybrid RAG",
     "Built asynchronous research pipelines with WebSockets, retries, and DLQ handling",

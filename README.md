@@ -12,7 +12,7 @@ A personal portfolio website showcasing my skills, projects, and experience as a
 ## 👨‍💻 About Me
 I am a **MERN Stack Web Developer** with hands-on experience building full-stack and frontend applications using modern JavaScript technologies. I enjoy working on real-world problems, writing clean code, and building scalable web applications.
 
-🔹 Open to **Remote Junior / Entry-Level Web Developer roles**
+🔹 Open to **Applied AI / Backend Engineering roles**
 
 ---
 
@@ -51,4 +51,4 @@ Each project focuses on real-world workflows, clean architecture, and scalable d
 
 ## 📬 Contact
 📧 Email: karthanvenkateshvenkatesh@gmail.com  
-📍 Location: Hyderabad, India (Open to Remote)
+📍 Location: Hyderabad, India
