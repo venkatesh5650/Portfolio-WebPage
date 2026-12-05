@@ -840,4 +840,13 @@ a:hover {
   .brand-subtitle {
     display: none;
   }
+
+  .projects-rail {
+    grid-auto-columns: minmax(240px, 85vw);
+  }
+
+  .projects-rail-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
