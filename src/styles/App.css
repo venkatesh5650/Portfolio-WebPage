@@ -334,7 +334,7 @@ a:hover {
 }
 
 /* ============================
-   SKILLS
+   SKILLS — marquee + static fallback
 ============================ */
 .skill-category-title {
   font-size: 0.95rem;
@@ -373,9 +373,162 @@ a:hover {
   background: rgba(148, 163, 184, 0.16) !important;
 }
 
+.skill-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.skills-marquee {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.skills-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    rgba(17, 24, 39, 0.9),
+    rgba(21, 30, 46, 0.95)
+  );
+  padding: 1.1rem 0;
+}
+
+.skills-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  padding-inline: 1rem;
+  animation: skills-marquee-rtl 42s linear infinite;
+}
+
+.skills-marquee:hover .skills-marquee-track,
+.skills-marquee:focus-within .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skills-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.skills-marquee-fade-left {
+  left: 0;
+  background: linear-gradient(90deg, #111827, transparent);
+}
+
+.skills-marquee-fade-right {
+  right: 0;
+  background: linear-gradient(270deg, #151e2e, transparent);
+}
+
+.skills-marquee-hint {
+  margin: 0.65rem 0 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.skills-category-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills-category-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: rgba(148, 163, 184, 0.06);
+}
+
 /* ============================
-   PROJECTS
+   PROJECTS — featured + scroll-snap rail
 ============================ */
+.projects-featured-label,
+.projects-rail-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.projects-rail-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.projects-rail-title {
+  margin-bottom: 0.25rem;
+}
+
+.projects-rail-subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.projects-rail-controls {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.projects-rail-btn {
+  min-width: 2.25rem;
+  font-weight: 700;
+}
+
+.projects-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 320px);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  padding: 0.35rem 0.15rem 1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(45, 212, 191, 0.45) rgba(148, 163, 184, 0.12);
+  scrollbar-width: thin;
+}
+
+.projects-rail:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.projects-rail-item {
+  scroll-snap-align: start;
+  min-height: 100%;
+}
+
 .project-card {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
@@ -391,6 +544,40 @@ a:hover {
   box-shadow: var(--shadow-hover);
   border-color: rgba(45, 212, 191, 0.35) !important;
   background: var(--surface-hover) !important;
+}
+
+.project-card-featured {
+  border-color: rgba(45, 212, 191, 0.32) !important;
+  background: linear-gradient(
+    165deg,
+    rgba(21, 30, 46, 0.98),
+    rgba(15, 27, 46, 0.95)
+  ) !important;
+  box-shadow: var(--shadow);
+  min-height: 100%;
+}
+
+.project-card-featured .card-title {
+  font-size: 1.25rem;
+}
+
+.project-card-rail {
+  min-height: 100%;
+}
+
+.project-card-rail .card-body {
+  padding: 1.15rem 1.2rem;
+}
+
+.project-rail-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-highlights {
+  font-size: 0.95rem;
 }
 
 .project-card .card-body {
