@@ -1,122 +1,86 @@
 import { useState } from "react";
+import { profile } from "../data/profile";
+import SectionHeader from "./SectionHeader";
 
 function Contact() {
-  const email = "karthanvenkateshvenkatesh@gmail.com";
-  const github = "https://github.com/venkatesh5650";
-  const linkedin = "https://www.linkedin.com/in/karthan-venkatesh/";
-  const phone = "+91 93923 72089";
-
   const [showMessage, setShowMessage] = useState(false);
 
   const handleEmailClick = () => {
-    // Copy email to clipboard
     if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(email).catch(() => {});
+      navigator.clipboard.writeText(profile.email).catch(() => {});
     }
 
-    // Open mail client
-    window.location.href = `mailto:${email}?subject=Web%20Developer%20Opportunity&body=Hi%20Venkatesh,%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you.%0D%0A`;
+    window.location.href = `mailto:${profile.email}?subject=Applied%20AI%20%2F%20Backend%20Opportunity&body=Hi%20Venkatesh,%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you.%0D%0A`;
 
     setShowMessage(true);
-
-    setTimeout(() => {
-      setShowMessage(false);
-    }, 4000);
+    setTimeout(() => setShowMessage(false), 4000);
   };
 
   return (
-    <section className="section" id="contact">
-      <div className="container">
-        <h2 className="section-title mb-3">Contact</h2>
-        <p className="section-subtitle mb-4">
-          Let’s discuss opportunities, collaborations, or any questions you may
-          have.
-        </p>
+    <section className="section contact-section" id="contact">
+      <div className="container contact-wrap">
+        <SectionHeader
+          label="05 · contact"
+          title="Let's build something"
+          highlight="useful"
+          subtitle={`Based in ${profile.location} — open to Applied AI / backend roles, collaborations, or a quick intro.`}
+        />
 
-        <div className="row">
-          {/* LEFT COLUMN */}
-          <div className="col-md-6 mb-4">
-            <h5 className="mb-3">Get in Touch</h5>
-
-            <p className="mb-1">
-              <strong>Email:</strong>{" "}
-              <a href={`mailto:${email}`} className="contact-link">
-                {email}
-              </a>
-            </p>
-
-            <p className="mb-1">
-              <strong>Phone:</strong>{" "}
-              <a
-                href={`tel:${phone.replace(/\s/g, "")}`}
-                className="contact-link"
-              >
-                {phone}
-              </a>
-            </p>
-
-            <p className="mb-1">
-              <strong>GitHub:</strong>{" "}
-              <a
-                href={github}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link"
-              >
-                {github}
-              </a>
-            </p>
-
-            <p className="mb-1">
-              <strong>LinkedIn:</strong>{" "}
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-link"
-              >
-                {linkedin}
-              </a>
-            </p>
-
-            <p className="mb-0">
-              <strong>Location:</strong> Hyderabad, India (Open to Remote)
-            </p>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="col-md-6">
-            <h5 className="mb-3">Quick Contact</h5>
-
-            <p className="text-muted">
-              Prefer a quick connection? Use the options below to reach me
-              instantly.
-            </p>
-
-            <button
-              onClick={handleEmailClick}
-              className="btn btn-primary me-2 mb-2"
-            >
-              Send Email
-            </button>
-
-            <a
-              href="https://wa.me/919392372089"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-success mb-2"
-            >
-              WhatsApp Me
-            </a>
-
-            {showMessage && (
-              <div className="email-toast mt-3">
-                ✅ Email copied to clipboard. You can paste it into Gmail or any
-                email client if needed.
-              </div>
-            )}
-          </div>
+        <div className="contact-cta-row">
+          <button
+            type="button"
+            onClick={handleEmailClick}
+            className="btn btn-solid btn-lg"
+          >
+            Email me
+          </button>
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-ghost btn-lg"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={profile.resumeFile}
+            download
+            className="btn btn-ghost btn-lg"
+          >
+            Download resume
+          </a>
         </div>
+
+        <div className="contact-meta">
+          <a href={`mailto:${profile.email}`} className="contact-link">
+            {profile.email}
+          </a>
+          <a href={`tel:${profile.phoneTel}`} className="contact-link">
+            {profile.phone}
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="contact-link"
+          >
+            GitHub
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="contact-link"
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        {showMessage && (
+          <p className="email-toast" role="status">
+            Email copied — paste into your mail client if needed.
+          </p>
+        )}
       </div>
     </section>
   );

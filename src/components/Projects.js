@@ -1,19 +1,21 @@
-import { projects } from "../data/projects";
+import { sortedProjects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
+import { profile } from "../data/profile";
+import SectionHeader from "./SectionHeader";
 
 function Projects() {
   return (
-    <section className="section bg-light" id="projects">
+    <section className="section" id="projects">
       <div className="container">
-        <h2 className="section-title mb-3">Projects</h2>
+        <SectionHeader
+          label="04 · selected work"
+          title="Things I've"
+          highlight="shipped"
+          subtitle="Applied AI and SaaS flagships first — earlier full-stack builds stay in the grid. Hover a card; it tilts."
+        />
 
-        <p className="section-subtitle mb-4">
-          Real-world projects demonstrating my ability to design, build, and
-          deploy modern web applications using the MERN stack.
-        </p>
-
-        <div className="row">
-          {projects.map((project) => (
+        <div className="proj-grid">
+          {sortedProjects.map((project) => (
             <ProjectCard
               key={`${project.id}-${project.name}`}
               project={project}
@@ -21,15 +23,14 @@ function Projects() {
           ))}
         </div>
 
-        {/* GitHub CTA */}
-        <div className="d-flex justify-content-center mt-5">
+        <div className="proj-footer-cta">
           <a
-            href="https://github.com/venkatesh5650"
+            href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-primary btn-lg px-5"
+            className="btn btn-solid"
           >
-            View More Projects on GitHub
+            More on GitHub
           </a>
         </div>
       </div>

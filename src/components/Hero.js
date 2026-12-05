@@ -1,69 +1,90 @@
+import { profile } from "../data/profile";
+
 function Hero() {
   return (
-    <section className="hero-section" id="hero">
-      <div className="container py-5">
-        <div className="row align-items-center">
-          {/* LEFT TEXT */}
-          <div className="col-lg-7">
-            <p className="hero-intro mb-2">Hi, I&apos;m</p>
+    <section className="hero-section" id="hero" aria-labelledby="hero-heading">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="hero-eyebrow">// applied_ai · backend · products</p>
 
-            <h1 className="hero-title mb-2">
-              Venkatesh <span className="hero-highlight">Karthan</span>
-            </h1>
+          <h1 id="hero-heading" className="hero-title">
+            {profile.firstName}{" "}
+            <span className="grad">{profile.lastName}</span>
+          </h1>
 
-            <h2 className="hero-subtitle mb-3">
-              MERN Stack Web Developer
-            </h2>
+          <p className="hero-role type-line">
+            <span className="role-accent">▍</span> {profile.shortTitle}
+          </p>
 
-            <p className="hero-text mb-4">
-              I build clean, scalable, and user-focused web applications using
-              modern JavaScript technologies. With hands-on experience in
-              React, Node.js, Express, and SQL databases, I focus on writing
-              maintainable code and building solutions that solve real-world
-              problems.
-            </p>
+          <p className="hero-text">{profile.heroIntro}</p>
 
-            {/* CTA BUTTONS */}
-            <div className="d-flex gap-3 flex-wrap">
-              <a href="#projects" className="btn btn-light btn-lg hero-btn">
-                View Projects
-              </a>
-
-              <a
-                href="Venkatesh_Backend_Focused_Full_Stack_Developer.pdf"
-                className="btn btn-outline-light btn-lg hero-btn-outline"
-                download
-              >
-                Download Resume
-              </a>
-
-              <a
-                href="#contact"
-                className="btn btn-outline-light btn-lg hero-btn-outline"
-              >
-                Contact Me
-              </a>
-            </div>
+          <div className="hero-btns">
+            <a href="#projects" className="btn btn-solid">
+              View my work
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              Get in touch
+            </a>
+            <a
+              href={profile.resumeFile}
+              className="btn btn-ghost"
+              download
+            >
+              Resume
+            </a>
           </div>
 
-          {/* RIGHT INFO CARD */}
-          <div className="col-lg-5 mt-4 mt-lg-0">
-            <div className="hero-card">
-              <p className="label mb-1">Location</p>
-              <h5 className="mb-3">Hyderabad, India (Remote)</h5>
+          <div className="hero-socials">
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={`mailto:${profile.email}`}>Email</a>
+          </div>
+        </div>
 
-              <p className="label mb-1">Current Focus</p>
-              <p className="mb-3">
-                Building{" "}
-                <span className="hero-highlight">
-                  Full-Stack MERN Applications
-                </span>{" "}
-                with clean architecture and best practices.
+        <div className="terminal" aria-hidden="true">
+          <div className="term-box">
+            <div className="term-head">
+              <i />
+              <i />
+              <i />
+              <span>venkatesh — zsh</span>
+            </div>
+            <div className="term-body">
+              <p>
+                <span className="prompt">➜</span>{" "}
+                <span className="cmd">whoami</span>
               </p>
-
-              <p className="label mb-1">Availability</p>
-              <p className="mb-0 fw-semibold">
-                Open to Remote Junior / Entry-Level Roles
+              <p className="out">
+                Applied AI Engineer — {profile.location}
+              </p>
+              <p>
+                <span className="prompt">➜</span>{" "}
+                <span className="cmd">cat focus.txt</span>
+              </p>
+              <p className="out">
+                fastapi · langgraph · rag · redis · postgres
+              </p>
+              <p>
+                <span className="prompt">➜</span>{" "}
+                <span className="cmd">./ship --reliable --ai</span>
+              </p>
+              <p className="out">
+                building products … status:{" "}
+                <span className="ok">ready</span>
+              </p>
+              <p>
+                <span className="prompt">➜</span>{" "}
+                <span className="cmd">
+                  echo &quot;{profile.availability}&quot;
+                </span>
+              </p>
+              <p className="out">
+                {profile.availability}
+                <span className="tcursor" />
               </p>
             </div>
           </div>

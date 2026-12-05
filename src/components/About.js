@@ -1,56 +1,64 @@
+import { profile } from "../data/profile";
+import { sortedProjects } from "../data/projects";
+import { skillCategories } from "../data/skills";
+import SectionHeader from "./SectionHeader";
+
 function About() {
+  const projectCount = sortedProjects.length;
+  const featuredCount = sortedProjects.filter((p) => p.featured).length;
+  const stackCount = skillCategories.length;
+
   return (
-    <section className="section bg-light" id="about-inner">
+    <section className="section" id="about">
       <div className="container">
-        <h2 className="section-title mb-3">About Me</h2>
+        <SectionHeader
+          label="01 · about"
+          title="Engineering"
+          highlight="ideas"
+          subtitle="Short version: I build Applied AI products, Python backends, and reliable systems that ship."
+        />
 
-        <p className="section-subtitle mb-4">
-          MERN Stack Developer building scalable, user-focused web applications.
-        </p>
+        <div className="about-chips">
+          <div className="about-chip">
+            <span className="about-chip-big">{profile.shortTitle}</span>
+            Python backend &amp; AI products
+          </div>
+          <div className="about-chip">
+            <span className="about-chip-big">{profile.location}</span>
+            Open to all work arrangements
+          </div>
+        </div>
 
-        {/* Highlight Line */}
-        <p className="fw-semibold text-primary mb-3">
-          Open to Remote Junior / Entry-Level Web Developer roles
-        </p>
+        <div className="about-copy">
+          <p>
+            Hey — I&apos;m <strong>{profile.name}</strong>. {profile.summary}
+          </p>
+          <p>{profile.aboutBridge}</p>
+          <ul className="about-list">
+            {profile.aboutBullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Strong Intro */}
-        <p>
-          I am a MERN Stack Developer focused on building clean, scalable, and
-          user-friendly web applications. I enjoy transforming ideas into
-          production-ready solutions using modern JavaScript frameworks and
-          backend technologies.
-        </p>
-
-        {/* Technical Depth */}
-        <p>
-          I have hands-on experience working with React, Node.js, Express, and SQL
-          databases, along with a strong understanding of REST APIs, authentication
-          flows, and component-based architecture. I follow best practices to write
-          clean, readable, and maintainable code aligned with industry standards.
-        </p>
-
-        {/* Learning Line (SAFE MongoDB mention) */}
-        <p className="text-muted">
-          Currently exploring MongoDB and NoSQL data modeling concepts to expand
-          backend database expertise.
-        </p>
-
-        {/* Soft Skills + Remote Fit */}
-        <p>
-          Alongside development, I have experience collaborating with learners and
-          teams as a Teaching Assistant, which strengthened my communication,
-          problem-solving, and remote collaboration skills. I am comfortable
-          learning independently, taking ownership of tasks, and contributing
-          effectively in distributed teams.
-        </p>
-
-        {/* Bullet Strengths */}
-        <ul className="mt-3">
-          <li>Strong foundation in MERN Stack development</li>
-          <li>Experience with REST APIs and authentication workflows</li>
-          <li>Comfortable working in remote, collaborative environments</li>
-          <li>Focused on clean code, performance, and usability</li>
-        </ul>
+        <div className="stat-strip" aria-label="Highlights">
+          <div className="stat">
+            <span className="stat-num">{projectCount}</span>
+            <span className="stat-label">Projects shipped</span>
+          </div>
+          <div className="stat">
+            <span className="stat-num">{featuredCount}</span>
+            <span className="stat-label">Flagship builds</span>
+          </div>
+          <div className="stat">
+            <span className="stat-num">{stackCount}</span>
+            <span className="stat-label">Stack categories</span>
+          </div>
+          <div className="stat">
+            <span className="stat-num">AI</span>
+            <span className="stat-label">Primary focus</span>
+          </div>
+        </div>
       </div>
     </section>
   );
